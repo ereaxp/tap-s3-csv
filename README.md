@@ -99,7 +99,8 @@ See below for an exhaustive list of configuration fields:
 
 ```javascript
 {
-    // your AWS credentials go here.
+    // your AWS credentials go here. leave both out, or empty, to use the default boto3
+    // credentials, such as the role of an ECS task.
     "aws_access_key_id": "YOUR_ACCESS_KEY_ID",
     "aws_secret_access_key": "YOUR_SECRET_ACCESS_KEY",
 
