@@ -7,8 +7,8 @@ def get_file_handle(config, s3_path):
     bucket = config['bucket']
     s3_client = boto3.resource(
         's3',
-        aws_access_key_id=config['aws_access_key_id'],
-        aws_secret_access_key=config['aws_secret_access_key'])
+        aws_access_key_id=config.get('aws_access_key_id') or None,
+        aws_secret_access_key=config.get('aws_secret_access_key') or None)
 
     s3_bucket = s3_client.Bucket(bucket)
     s3_object = s3_bucket.Object(s3_path)
